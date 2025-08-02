@@ -1,0 +1,77 @@
+{
+  "mcpServers": {
+    "expo-gemini-docs": {
+      "command": "node",
+      "args": ["dist/index.js"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search_expo_docs",
+      "description": "Search through Expo documentation using semantic search with Gemini AI enhancement",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "The search query for Expo documentation"
+          },
+          "maxResults": {
+            "type": "number",
+            "description": "Maximum number of results to return (default: 5)",
+            "default": 5
+          },
+          "useGemini": {
+            "type": "boolean",
+            "description": "Whether to use Gemini AI for enhanced results (default: true)",
+            "default": true
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "get_expo_examples",
+      "description": "Get code examples for specific Expo components or APIs using Gemini AI",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "The Expo component or API name"
+          },
+          "complexity": {
+            "type": "string",
+            "enum": ["basic", "intermediate", "advanced"],
+            "description": "The complexity level of examples",
+            "default": "basic"
+          }
+        },
+        "required": ["component"]
+      }
+    },
+    {
+      "name": "explain_expo_concept",
+      "description": "Get detailed explanations of Expo concepts using Gemini AI",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "concept": {
+            "type": "string",
+            "description": "The Expo concept to explain"
+          },
+          "audience": {
+            "type": "string",
+            "enum": ["beginner", "intermediate", "expert"],
+            "description": "Target audience level",
+            "default": "intermediate"
+          }
+        },
+        "required": ["concept"]
+      }
+    }
+  ]
+}

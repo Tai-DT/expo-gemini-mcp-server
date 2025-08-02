@@ -1,0 +1,5 @@
+[submodule "docs-source"]
+	path = docs-source
+	url = https://github.com/expo/expo.git
+	branch = main
+	sparse-checkout = docs/

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "expo-gemini-mcp": {
+      "command": "docker",
+      "args": [
+        "exec",
+        "-i",
+        "expo-gemini-mcp-server",
+        "node",
+        "dist/index.js"
+      ],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}

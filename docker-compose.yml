@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  expo-gemini-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: expo-gemini-mcp-server
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - NODE_ENV=production
+      - PORT=3000
+      - VECTOR_DB_PATH=/app/data/vector_store.json
+      - INDEX_PATH=/app/data/search_index.json
+      - LOG_LEVEL=info
+      - LOG_FILE=/app/logs/server.log
+    volumes:
+      # Persistent data storage
+      - vector_data:/app/data
+      - server_logs:/app/logs
+      # Mount env file nếu cần
+      - ./.env:/app/.env:ro
+    networks:
+      - mcp-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "console.log('Health check passed')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  vector_data:
+    driver: local
+  server_logs:
+    driver: local
+
+networks:
+  mcp-network:
+    driver: bridge

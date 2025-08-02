@@ -1,0 +1,55 @@
+{
+  "name": "expo-gemini-mcp-server",
+  "version": "1.0.0",
+  "description": "A Model Context Protocol server for Expo documentation with Gemini AI integration",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "build-index": "node scripts/build-index.cjs",
+    "create-sample-data": "node scripts/create-sample-data.cjs",
+    "update-docs": "git submodule update --remote docs-source && npm run build-index",
+    "test": "node test-basic.cjs",
+    "setup": "node setup-and-run.cjs",
+    "prepare": "npm run build",
+    "docker:build": "docker build -t expo-gemini-mcp-server .",
+    "docker:run": "docker-compose up -d",
+    "docker:stop": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:setup": "./docker-setup.sh",
+    "mcp:integrate": "./mcp-integrate.sh"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "fs-extra": "^11.2.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.1.0",
+    "node-fetch": "^3.3.2",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/fs-extra": "^11.0.4",
+    "@types/markdown-it": "^14.1.1",
+    "@types/node": "^20.14.0",
+    "tsx": "^4.7.1",
+    "typescript": "^5.4.5"
+  },
+  "keywords": [
+    "expo",
+    "mcp",
+    "model-context-protocol",
+    "gemini",
+    "ai",
+    "documentation"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
