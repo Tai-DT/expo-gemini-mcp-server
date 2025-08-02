@@ -20,3 +20,8 @@ coverage/
 .parcel-cache/
 .tmp/
 .temp/
+
+# Test files
+test-*.cjs
+test-*.js
+test-*.mjs
